@@ -1,0 +1,35 @@
+Study Forge
+Copyright (c) 2026 git404x (https://github.com/git404x)
+Repository: https://github.com/git404x/study-forge
+
+Original work in this distribution includes the Study Forge skill specification
+and 5-step chunked pedagogical loop (SKILL.md), dynamic gamification and
+PDF/LaTeX workflows (references/), compact state CLI (scripts/state_manager.py),
+the Base16 document token schema mapping, and the ink-classic / ink-oled palettes.
+
+This product includes or adapts third-party open-source color architecture and
+palettes under permissive licenses:
+
+- Base16 Architecture & Semantic Token Schema
+  Copyright (c) Chris Kempson (https://github.com/chriskempson/base16)
+  Licensed under the MIT License.
+
+- Gruvbox Color Scheme (gruvbox, gruvbox-dark OLED adaptation, ink-classic syntax accents)
+  Copyright (c) Pavel Pertsev / morhetz (https://github.com/morhetz/gruvbox)
+  Licensed under the MIT License.
+
+- Catppuccin Color Palette (catppuccin-latte, catppuccin-mocha)
+  Copyright (c) 2021 Catppuccin (https://github.com/catppuccin/catppuccin)
+  Licensed under the MIT License.
+
+- Nord Color Palette (nord-light, nord)
+  Copyright (c) 2016-present Arctic Ice Studio / Sven Greb (https://github.com/nordtheme/nord)
+  Licensed under the MIT License.
+
+- Tokyo Night Color Palette (tokyo-night-light, tokyo-night)
+  Copyright (c) Enkia (https://github.com/enkia/tokyo-night-vscode-theme) — MIT License
+  Related Neovim port by Folke Lemaitre (https://github.com/folke/tokyonight.nvim) — Apache-2.0 License
+
+- Rose Pine Color Palette (rose-pine-dawn, rose-pine)
+  Copyright (c) Rose Pine (https://github.com/rose-pine/rose-pine-theme)
+  Licensed under the MIT License.
