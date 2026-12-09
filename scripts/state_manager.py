@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 git404x (https://github.com/git404x)
 """
 Study Forge State Manager (Zero-Dependency CLI)
 Persists compact chunk/unit study context under .study-forge/<subject-slug>/
@@ -8,8 +10,8 @@ and compile Rapid or Full notes without blowing up the token window.
 
 import argparse
 import datetime
+import hashlib
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -17,7 +19,10 @@ from pathlib import Path
 
 def slugify(text: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return slug or "subject"
+    if slug:
+        return slug
+    digest = hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
+    return f"subject-{digest}"
 
 
 def get_subject_dir(base_dir: Path, subject: str) -> Path:
@@ -37,7 +42,7 @@ def save_state(state_path: Path, state: dict) -> None:
     state_path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def parse_csv_items(raw: str) -> list[str]:
+def parse_pipe_items(raw: str) -> list[str]:
     if not raw:
         return []
     return [item.strip() for item in raw.split("|") if item.strip()]
@@ -94,18 +99,18 @@ def cmd_save_chunk(args: argparse.Namespace) -> None:
         chunk_path.write_text(content, encoding="utf-8")
 
     # Update acronyms dictionary (format: "TCP=Transmission Control Protocol|UDP=User Datagram Protocol")
-    for pair in parse_csv_items(args.acronyms):
+    for pair in parse_pipe_items(args.acronyms):
         if "=" in pair:
             k, v = pair.split("=", 1)
             state["acronyms"][k.strip()] = v.strip()
 
     # Append unique PYQs
-    for pyq in parse_csv_items(args.pyqs):
+    for pyq in parse_pipe_items(args.pyqs):
         if pyq not in state["pyqs"]:
             state["pyqs"].append(pyq)
 
     # Append unique weak spots
-    for ws in parse_csv_items(args.weak_spots):
+    for ws in parse_pipe_items(args.weak_spots):
         entry = f"[{chunk_id}] {ws}"
         if entry not in state["weak_spots"]:
             state["weak_spots"].append(entry)
@@ -173,14 +178,15 @@ def cmd_compile_md(args: argparse.Namespace) -> None:
         lines.append(f"\nCourse Code: `{state['course_code']}`")
     lines.append("")
 
+    subject_root = subject_dir.resolve()
     current_unit = None
     for c in state["chunks"]:
         if c["unit"] != current_unit:
             current_unit = c["unit"]
             lines.append(f"\n## Unit {current_unit}\n")
         if c.get("file"):
-            chunk_file = subject_dir / c["file"]
-            if chunk_file.exists():
+            chunk_file = (subject_dir / c["file"]).resolve()
+            if chunk_file.is_relative_to(subject_root) and chunk_file.exists():
                 lines.append(chunk_file.read_text(encoding="utf-8").strip())
                 lines.append("")
         else:

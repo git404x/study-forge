@@ -1,0 +1,6 @@
+.study-forge/
+__pycache__/
+*.py[cod]
+*.zip
+*.pdf
+.DS_Store

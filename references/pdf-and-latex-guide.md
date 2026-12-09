@@ -6,16 +6,17 @@ Load this reference ONLY when compiling **Rapid Notes (<= 7-8 pages)** or **Full
 
 Every generated PDF must balance high information density with comfortable visual breathing room so long pre-exam reading never causes eye fatigue.
 
-### Duotone / Tri-Tone Color Palette
+### Base16 Color Binding (`ink-classic` Default)
 
-Use a restrained, print-safe palette on a crisp white background (`#FFFFFF`):
+Never hardcode ad-hoc hex colors in layout rules. Always bind styling to the 16 `base00`–`base0F` semantic tokens defined in `references/themes-base16.md` (default: `ink-classic` on crisp `#FFFFFF` paper):
 
-- **Primary Ink (Body Text):** `#1A1D21` (near-black charcoal, softer than pure `#000000`)
-- **Secondary Ink (Captions, Metadata, Borders):** `#4A5568` (muted slate gray)
-- **Primary Accent (Headings, Rules, Diagram Strokes):** `#1E3A5F` (deep slate navy)
-- **Soft Tint Fill (Callouts, Alternating Table Rows, Diagram Fills):** `#F4F7FA` (ice slate)
-- **Hairline Border:** `#D5DDE6` (cool light gray)
-- **Exam / PYQ Highlight Accent (Sparingly Only):** `#9B2C2C` (muted crimson) with tint `#FDF2F2`
+- **Page Background (`base00`):** `#FFFFFF` (`ink-classic` print default)
+- **Elevated Surface (`base01`):** `#F6F6F5` (callout cards, code blocks, diagram fills)
+- **Hairline & Stripe (`base02`):** `#E4E4E7` (borders, alternating table rows)
+- **Muted Ink (`base03`) / Secondary (`base04`):** `#71717A` / `#52525B` (captions, footers, code comments)
+- **Primary Body Ink (`base05`):** `#1C1C1E` (main body copy)
+- **Headings (`base07` / `base06`):** `#09090B` / `#111113` (crisp black headings on light themes; light foreground on dark themes — never bright blue)
+- **Semantic Accents (`base08`–`base0E`):** `#9D0006` (`base08` PYQ/traps), `#79740E` (`base0B` intuition/strings), `#076678` (`base0D` links/diagrams), `#8F3F71` (`base0E` keywords)
 
 ### Typography & Breathing Space
 
@@ -45,9 +46,9 @@ Never insert emojis in PDFs or LaTeX files. Use these crisp glyphs:
 
 - Never put AI meta-notes, source cross-check logs, merge policies, or "how to read this PDF" tutorials inside the PDF. Keep all meta-commentary in chat.
 - Always expand acronyms in parentheses (`Full Form (ACR)` or `ACR (Full Form)`) so every section is self-contained for rapid scanning.
-- Keep tables clean: alternating row shading (`#F4F7FA`), crisp header bar (`#1E3A5F` with white text, or light slate `#E6EEF6` with dark navy bold text for print ink savings), never split mid-row across pages.
+- Keep tables clean: alternating row shading (`base01`), crisp header bar (`base01` or `base02` with `base07` bold text, or inverted `base07` with `base00` text), never split mid-row across pages.
 
-## 2. LaTeX + TikZ Toolchain (`latex-document-architect` Standard)
+## 2. LaTeX + TikZ Toolchain
 
 Use LaTeX when the user requests LaTeX notes, `.tex` source, math-heavy subjects (Automata, Maths, Algorithms, ML), or architecture-heavy technical compendiums.
 
@@ -84,16 +85,30 @@ Use LaTeX when the user requests LaTeX notes, `.tex` source, math-heavy subjects
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
 
-% Duotone / Tri-tone Palette
-\definecolor{Ink}{HTML}{1A1D21}
-\definecolor{Muted}{HTML}{4A5568}
-\definecolor{Accent}{HTML}{1E3A5F}
-\definecolor{Tint}{HTML}{F4F7FA}
-\definecolor{Border}{HTML}{D5DDE6}
-\definecolor{PyqRed}{HTML}{9B2C2C}
-\definecolor{PyqTint}{HTML}{FDF2F2}
+% Base16 Semantic Palette (ink-classic default; swap block from themes-base16.md)
+\definecolor{base00}{HTML}{FFFFFF}
+\definecolor{base01}{HTML}{F6F6F5}
+\definecolor{base02}{HTML}{E4E4E7}
+\definecolor{base03}{HTML}{71717A}
+\definecolor{base04}{HTML}{52525B}
+\definecolor{base05}{HTML}{1C1C1E}
+\definecolor{base06}{HTML}{111113}
+\definecolor{base07}{HTML}{09090B}
+\definecolor{base08}{HTML}{9D0006}
+\definecolor{base09}{HTML}{AF3A03}
+\definecolor{base0A}{HTML}{B57614}
+\definecolor{base0B}{HTML}{79740E}
+\definecolor{base0C}{HTML}{427B58}
+\definecolor{base0D}{HTML}{076678}
+\definecolor{base0E}{HTML}{8F3F71}
+\definecolor{base0F}{HTML}{7C6F64}
 
-\color{Ink}
+\pagecolor{base00}
+\color{base05}
+\hypersetup{
+  colorlinks=true, linkcolor=base0D, urlcolor=base0D,
+  pdfcreator={Study Forge (github.com/git404x)}
+}
 \linespread{1.22}
 \setlength{\parskip}{5pt}
 \setlength{\parindent}{0pt}
@@ -102,55 +117,55 @@ Use LaTeX when the user requests LaTeX notes, `.tex` source, math-heavy subjects
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[C]{\small\color{Muted}\thepage\ / \pageref{LastPage}}
+\fancyfoot[C]{\small\color{base03}\thepage\ / \pageref{LastPage}}
 
 % Clean section headings
-\titleformat{\section}{\large\bfseries\color{Accent}}{\S\thesection\ }{0pt}{}[\vspace{2pt}{\color{Border}\titlerule[0.6pt]}]
-\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\thesubsection\ }{0pt}{}
+\titleformat{\section}{\large\bfseries\color{base07}}{\S\thesection\ }{0pt}{}[\vspace{2pt}{\color{base02}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{base06}}{\thesubsection\ }{0pt}{}
 \setlist{nosep, leftmargin=1.4em}
 
 % Callout boxes
 \newtcolorbox{intuitionbox}{
-  colback=Tint, colframe=Accent, boxrule=0pt, leftrule=2.5pt,
+  colback=base01, colframe=base0B, boxrule=0pt, leftrule=2.5pt,
   arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt, breakable
 }
 \newtcolorbox{pyqbox}{
-  colback=PyqTint, colframe=PyqRed, boxrule=0pt, leftrule=2.5pt,
+  colback=base08!6!base00, colframe=base08, boxrule=0pt, leftrule=2.5pt,
   arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt, breakable
 }
 
 % Syntax highlighting
 \lstset{
-  basicstyle=\ttfamily\footnotesize\color{Ink},
-  backgroundcolor=\color{Tint},
-  frame=single, rulecolor=\color{Border},
-  keywordstyle=\bfseries\color{Accent},
-  commentstyle=\itshape\color{Muted},
-  stringstyle=\color{PyqRed},
+  basicstyle=\ttfamily\footnotesize\color{base05},
+  backgroundcolor=\color{base01},
+  frame=single, rulecolor=\color{base02},
+  keywordstyle=\bfseries\color{base0E},
+  commentstyle=\itshape\color{base03},
+  stringstyle=\color{base0B},
   breaklines=true, tabsize=2, xleftmargin=4pt, xrightmargin=4pt
 }
 ```
 
 ### Clean TikZ Diagram & Flowchart Pattern
 
-Always declare libraries explicitly, style nodes consistently with the duotone palette, and avoid overlapping labels:
+Always declare libraries explicitly, style nodes consistently with Base16 tokens, and avoid overlapping labels:
 
 ```latex
 \begin{center}
 \begin{tikzpicture}[
   node distance=10mm and 14mm,
-  box/.style={rectangle, rounded corners=3pt, draw=Accent, fill=Tint,
-              thick, minimum width=28mm, minimum height=9mm,
+  box/.style={rectangle, rounded corners=3pt, draw=base0D, fill=base01,
+              text=base05, thick, minimum width=28mm, minimum height=9mm,
               align=center, font=\footnotesize\sffamily},
-  accentbox/.style={box, fill=Accent, text=white, font=\footnotesize\sffamily\bfseries},
-  arrow/.style={-{Stealth[length=2.4mm]}, thick, draw=Accent}
+  accentbox/.style={box, draw=base07, fill=base07, text=base00, font=\footnotesize\sffamily\bfseries},
+  arrow/.style={-{Stealth[length=2.4mm]}, thick, draw=base0D}
 ]
   \node[accentbox] (src) {Source Node\\(Encapsulate)};
   \node[box, right=of src] (mid) {Relay / Router\\(Forward)};
   \node[box, right=of mid] (dst) {Destination\\(Decapsulate)};
 
-  \draw[arrow] (src) -- node[above, font=\scriptsize\color{Muted}] {Header + Payload} (mid);
-  \draw[arrow] (mid) -- node[above, font=\scriptsize\color{Muted}] {Next Hop} (dst);
+  \draw[arrow] (src) -- node[above, font=\scriptsize\color{base03}] {Header + Payload} (mid);
+  \draw[arrow] (mid) -- node[above, font=\scriptsize\color{base03}] {Next Hop} (dst);
 \end{tikzpicture}
 \end{center}
 ```
@@ -159,10 +174,11 @@ Always declare libraries explicitly, style nodes consistently with the duotone p
 
 Use clean HTML + CSS rendered via WeasyPrint or headless Chromium (`--print-to-pdf`) when rapid layout iteration or multi-column crash-course grids are needed:
 
-- Embed all diagrams as crisp **inline SVG** (`stroke="#1E3A5F"`, `fill="#F4F7FA"`, `font-family: sans-serif`, `viewBox` properly sized). Never paste ASCII diagrams.
-- Use CSS `@page { size: A4; margin: 13mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #4A5568; } }`.
+- Bind `:root { --base00: ... --base0F: ...; }` to the chosen theme from `references/themes-base16.md` (`ink-classic` default) and include `<meta name="generator" content="Study Forge (github.com/git404x)">` in `<head>`.
+- Embed all diagrams as crisp **inline SVG** (`stroke="var(--base0D)"`, `fill="var(--base01)"`, `font-family: sans-serif`, `viewBox` properly sized). Never paste ASCII diagrams.
+- Use CSS `@page { size: A4; margin: 13mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: var(--base03); } }`.
 - Apply `break-inside: avoid` to callout cards, SVG diagrams, and table rows (`tr { break-inside: avoid; }`).
-- For code blocks, apply clean syntax highlighting classes (keyword `#1E3A5F`, string `#9B2C2C`, comment `#64748B`, background `#F4F7FA`, `border: 1px solid #D5DDE6`).
+- For code blocks, bind syntax highlighting classes to Base16 slots (keyword `var(--base0E)`, string `var(--base0B)`, comment `var(--base03)`, background `var(--base01)`, `border: 1px solid var(--base02)`).
 
 ## 4. Mandatory Structure for Rapid Notes (Max 7-8 Pages)
 

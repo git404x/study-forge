@@ -1,6 +1,12 @@
 ---
 name: study-forge
 description: Structured, exam-focused and concept-deep studying engine for syllabus mastery, chunked interactive tutoring, active recall, dynamic gamified learning, and publication-grade Rapid (7-8 page) or Full study notes (LaTeX/TikZ or HTML-to-PDF) with modular light and dark Base16 themes (ink-classic default, ink-oled, gruvbox, gruvbox-dark, catppuccin-latte, catppuccin-mocha, nord-light, nord, tokyo-night-light, tokyo-night, rose-pine-dawn, rose-pine). Use whenever the user wants to study a subject or syllabus, prepare for exams, practice PYQs (Previous Year Questions), learn a technical topic unit-by-unit with diagrams and analogies, run rapid-fire revision drills, or generate compact crash-course or comprehensive study PDFs across web chat and CLI agents.
+license: Apache-2.0
+compatibility: Works standalone in web chat UIs (Gemini Web, Claude.ai); optional Python 3.9+ for scripts/state_manager.py and Tectonic/LaTeX or headless HTML-to-PDF for compiled notes.
+metadata:
+  author: git404x
+  source: https://github.com/git404x/study-forge
+  version: "1.0.0"
 ---
 # Study Forge
 
@@ -90,12 +96,12 @@ When the user answers:
 
 Save a compact summary of the completed chunk so full or rapid notes can be generated at the end without re-reading the entire conversation.
 
-- **CLI / Sandbox Agents (Filesystem Available):** Run `scripts/state_manager.py` to persist structured JSON state and chunk markdown under `.study-forge/<subject-slug>/`:
+- **CLI / Sandbox Agents (Filesystem Available):** Run `scripts/state_manager.py` (resolved from the installed `study-forge` skill directory) to persist structured JSON state and chunk markdown under `.study-forge/<subject-slug>/` in the current workspace:
 
 ```bash
-python3 scripts/state_manager.py init --subject "Computer Networks" --units 4
-python3 scripts/state_manager.py save-chunk --subject "Computer Networks" --unit 1 --chunk 1 --title "OSI and TCP/IP" --file chunk_1_1.md --pyqs "OSI vs TCP/IP (14M)" --acronyms "OSI=Open Systems Interconnection" --weak-spots "Session vs Presentation layer duties"
-python3 scripts/state_manager.py status --subject "Computer Networks"
+python3 <skill-dir>/scripts/state_manager.py init --subject "Computer Networks" --units 4
+python3 <skill-dir>/scripts/state_manager.py save-chunk --subject "Computer Networks" --unit 1 --chunk 1 --title "OSI and TCP/IP" --file chunk_1_1.md --pyqs "OSI vs TCP/IP (14M)" --acronyms "OSI=Open Systems Interconnection" --weak-spots "Session vs Presentation layer duties"
+python3 <skill-dir>/scripts/state_manager.py status --subject "Computer Networks"
 ```
 
 - **Web Chat Agents (No Filesystem):** Emit a compact 4-line **Checkpoint Block** at the end of each Unit (not every message, to save tokens):
@@ -123,7 +129,7 @@ Before generating any PDF or standalone study file, load `references/pdf-and-lat
 | **Rapid Notes** | Strictly **<= 7-8 pages** | High-density crash course: all syllabus core, high-frequency PYQs, formulas, worked numericals, comparison tables, 1-page Rapid Revision sheet. Zero filler. | `ink-classic` (B&W default) or any light/dark Base16 theme; HTML-to-PDF or LaTeX (`tectonic`) |
 | **Full Notes** | Uncapped (dedicated page per major unit) | Exhaustive master notes: intuition, exam-writable theory, full worked examples, detailed diagrams, practical systems notes, all PYQs, Rapid Revision appendix. | `ink-classic` (B&W default) or any light/dark Base16 theme; LaTeX (`tectonic`) + TikZ or HTML-to-PDF |
 
-- **LaTeX Requests:** Follow `latex-document-architect` standards: compile with `tectonic` (fallback `pdflatex`/`lualatex`), use native **TikZ** diagrams with explicit `\usetikzlibrary{...}`, and `listings` syntax highlighting driven by Base16 color definitions.
+- **LaTeX Requests:** Compile standalone `.tex` sources with `tectonic` (fallback `xelatex`/`pdflatex`), use native **TikZ** diagrams with explicit `\usetikzlibrary{...}`, and drive `listings` syntax highlighting from Base16 color definitions.
 - **Distraction-Free Output:** Keep cross-check logs, merge notes, and navigation tips in chat, never inside the generated PDF.
 
 ## Token Optimization Discipline

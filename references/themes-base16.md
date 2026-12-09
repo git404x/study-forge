@@ -74,3 +74,7 @@ Every theme ships with both a **Light** and **Dark** variant using simple, stand
 - **Default (No Theme Named):** Always use `ink-classic` (crisp black headings, black body text, white paper, ultra-thin gray hairlines, soothing muted syntax highlighting).
 - **Simple Naming Resolution:** Accept `gruvbox` (light), `gruvbox-dark` (dark OLED), `catppuccin-latte` / `catppuccin-mocha`, `nord-light` / `nord`, `tokyo-night-light` / `tokyo-night`, `rose-pine-dawn` / `rose-pine`, `ink-classic` / `ink-oled`.
 - **Single-Block Swap:** Swap ONLY the 16 `base00`-`base0F` definitions in CSS `:root` or LaTeX `\definecolor{base00}...`. Zero hardcoded hex values anywhere in layout rules.
+
+## 4. Attribution
+
+`ink-classic` and `ink-oled` are original Study Forge palettes by `git404x`. Base16 architecture and the Gruvbox, Catppuccin, Nord, Tokyo Night, and Rosé Pine palettes are credited to their respective open-source authors in `NOTICE`.
