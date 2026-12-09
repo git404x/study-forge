@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "study-forge",
+  "owner": {
+    "name": "git404x",
+    "url": "https://github.com/git404x"
+  },
+  "metadata": {
+    "description": "Token-efficient study engine with chunked tutoring, PYQ recall, and Base16 PDF/LaTeX notes.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "study-forge",
+      "description": "Structured dual-track study engine with active recall, dynamic gamification, and Base16-themed Rapid/Full PDF notes.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./"]
+    }
+  ]
+}
